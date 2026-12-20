@@ -1,7 +1,7 @@
 namespace ipc_rpc;
 
 import std;
-import .internal.core;
+import .internal.ipc_rpc_core;
 
 struct RpcChannel {
     peer_alive:    bool = true,
@@ -28,7 +28,7 @@ fn call_request(ch: RpcChannel&, method_id: i64, payload_bytes: i64) -> RpcCall 
     if !ch.peer_alive {
         return RpcCall { ok: false, rc: 1, req_id: 0 };
     }
-    if method_id <= 0 || !core::payload_ok(payload_bytes, ch.max_payload) {
+    if method_id <= 0 || !ipc_rpc_core::payload_ok(payload_bytes, ch.max_payload) {
         return RpcCall { ok: false, rc: 2, req_id: 0 };
     }
     if ch.in_flight >= ch.max_in_flight {
