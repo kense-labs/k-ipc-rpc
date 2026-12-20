@@ -1,6 +1,6 @@
 # k-ipc-rpc
 
-K1113 · 请求响应通道 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1113 · 请求响应通道 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 本地 IPC 请求响应通道，分配单调递增请求序号并在对端断开或达到并发上限时干净终止等待。
 
@@ -11,7 +11,7 @@ K1113 · 请求响应通道 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import ipc_rpc;`：
 
 ```sh
-k add kense-labs/k-ipc-rpc --version "^0.1.0"
+k add kense-labs/k-ipc-rpc --version "^0.1.1"
 k lock
 k audit
 ```
