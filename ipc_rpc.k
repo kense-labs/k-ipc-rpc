@@ -17,14 +17,14 @@ struct RpcCall {
     req_id: i64  = 0,
 }
 
-fn rpc_diagnostic(rc: i64) -> const u8[:] {
+inline fn rpc_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "IPC RPC peer disconnected"; }
     if rc == 2 { return "payload exceeds IPC RPC frame limit"; }
     return "too many in-flight IPC RPC requests";
 }
 
-fn call_request(ch: RpcChannel&, method_id: i64, payload_bytes: i64) -> RpcCall {
+inline fn call_request(ch: RpcChannel&, method_id: i64, payload_bytes: i64) -> RpcCall {
     if !ch.peer_alive {
         return RpcCall { ok: false, rc: 1, req_id: 0 };
     }
